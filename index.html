@@ -980,13 +980,16 @@ env(safe-area-inset-bottom));
 #sv-quote-form .sv-fields { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
 #sv-quote-form .sv-fields p { margin:0; }
 #sv-quote-form .sv-wide { grid-column:1/-1; }
+#sv-quote-form .sv-street { display:grid; grid-template-columns:3.7rem minmax(0,1fr) minmax(7.6rem,1.05fr); gap:6px 8px; margin:0; align-items:end; }
+#sv-quote-form .sv-street p { margin:0; min-width:0; }
+#sv-quote-form .sv-street label { font-size:.78rem; line-height:1.15; white-space:nowrap; }
 #sv-quote-form .sv-optional { margin:0; }
 #sv-quote-form .sv-optional-label { margin:0 0 6px; color:#5c6f82; font-size:.92rem; font-weight:650; }
 #sv-quote-form .sv-bill-line { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:0 0 8px; }
 #sv-quote-form .sv-bill-line label { margin:0; font-weight:650; }
 #sv-quote-form .sv-bill-line input { width:7.5rem; max-width:40%; min-height:44px; margin:0; }
-#sv-quote-form .sv-ticks { display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px; margin:0; }
-#sv-quote-form .sv-ticks label { display:flex; align-items:center; gap:6px; margin:0; font-weight:600; font-size:.95rem; min-height:32px; }
+#sv-quote-form .sv-ticks { display:flex; flex-wrap:wrap; align-items:center; gap:2px 12px; margin:0; }
+#sv-quote-form .sv-ticks label { display:flex; align-items:center; gap:6px; margin:0; font-weight:600; font-size:.9rem; line-height:1.25; min-height:30px; }
 #sv-quote-form .sv-ticks input { width:1.15rem; height:1.15rem; min-height:0; margin:0; padding:0; flex:0 0 auto; }
 #sv-quote-form label { display:block; font-weight:650; }
 #sv-quote-form input:not([type=submit]):not([type=checkbox]):not([type=hidden]),
@@ -1298,16 +1301,18 @@ html{scroll-padding-top:104px}
 <section id="sv-quote-form" aria-label="Quote enquiry form"><div class="wpcf7"><form id="sunnyville-quote-form" name="sunnyville-quote" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field"><input type="hidden" name="form-name" value="sunnyville-quote"><p hidden><label>Do not fill this out if you are human: <input name="bot-field"></label></p><div class="sv-fields">
 <p><label for="demo-name">Your name (required)</label><input id="demo-name" name="name" autocomplete="name" required></p>
 <p><label for="demo-phone">Phone (required)</label><input id="demo-phone" name="phone" type="tel" autocomplete="tel" required></p>
-<p class="sv-wide"><label for="demo-email">Email (required)</label><input id="demo-email" name="email" type="email" autocomplete="email" required></p>
-<p><label for="demo-street-number">Street number (required)</label><input id="demo-street-number" name="street_number" required maxlength="20" autocapitalize="off"></p>
-<p><label for="demo-street-name">Street name (required)</label><input id="demo-street-name" name="street_name" required maxlength="80"></p>
+<p class="sv-wide"><label for="demo-email">Email</label><input id="demo-email" name="email" type="email" autocomplete="email"></p>
+<div class="sv-wide sv-street">
+<p><label for="demo-street-number">No.</label><input id="demo-street-number" name="street_number" maxlength="20" autocapitalize="off" inputmode="text"></p>
+<p><label for="demo-street-name">Street name</label><input id="demo-street-name" name="street_name" maxlength="80"></p>
 <p><label for="demo-suburb">Suburb (required)</label><input id="demo-suburb" name="suburb" autocomplete="section-quote address-level2" required maxlength="80"></p>
+</div>
 <p><label for="demo-postcode">Postcode (required)</label><input id="demo-postcode" name="postcode" autocomplete="section-quote postal-code" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" title="Enter a 4-digit Australian postcode"></p>
 <p><label for="demo-state">State (required)</label><select id="demo-state" name="state" autocomplete="section-quote address-level1" required><option value="QLD" selected>QLD</option><option value="NSW">NSW</option><option value="VIC">VIC</option><option value="SA">SA</option><option value="WA">WA</option><option value="TAS">TAS</option><option value="NT">NT</option><option value="ACT">ACT</option></select></p>
 <div class="sv-wide sv-optional">
 <p class="sv-optional-label">Optional, helps us quote faster</p>
-<p class="sv-bill-line"><label for="demo-quarterly-bill">Power bill (approx $ per quarter)</label><input id="demo-quarterly-bill" name="quarterly_bill" type="number" inputmode="decimal" min="0" step="1"></p>
-<p class="sv-ticks"><label><input type="checkbox" name="tin_roof" value="yes"> Tin roof</label><label><input type="checkbox" name="switchboard_fairly_new" value="yes"> Switchboard is fairly new</label><label><input type="checkbox" name="single_phase" value="yes"> Single phase</label></p>
+<p class="sv-bill-line"><label for="demo-monthly-bill">Power bill (approx $ per month)</label><input id="demo-monthly-bill" name="monthly_bill" type="number" inputmode="decimal" min="0" step="1"></p>
+<p class="sv-ticks"><label><input type="checkbox" name="tin_roof" value="yes"> Tin roof</label><label><input type="checkbox" name="switchboard_fairly_new" value="yes"> Switchboard is fairly new</label><label><input type="checkbox" name="single_phase" value="yes"> Single phase</label><label><input type="checkbox" name="single_storey" value="yes"> Single storey</label><label><input type="checkbox" name="near_switchboard" value="yes"> Battery/inverter can go within 4 m of switchboard</label></p>
 </div>
 <p class="sv-wide"><label for="demo-interest">What are you interested in?</label><select id="demo-interest" name="interest"><option>Not sure yet</option><option>Solar panels</option><option>Battery storage</option><option>Solar + battery</option><option>Upgrade an existing system</option></select></p>
 <p class="sv-wide"><label for="demo-message">Anything else? (optional)</label><textarea id="demo-message" name="message" rows="3"></textarea></p>
@@ -1328,12 +1333,13 @@ if (quoteForm) {
 
     const submitButton = quoteForm.querySelector('input[type="submit"]');
     const originalLabel = submitButton ? submitButton.value : '';
+    for (const name of ['email', 'street_number', 'street_name']) {
+      const field = quoteForm.elements.namedItem(name);
+      if (field && 'value' in field) field.value = field.value.trim();
+    }
     const requiredFields = [
       ['name', 'Please enter your name.'],
       ['phone', 'Please enter your phone number.'],
-      ['email', 'Please enter your email.'],
-      ['street_number', 'Please enter your street number.'],
-      ['street_name', 'Please enter your street name.'],
       ['suburb', 'Please enter your suburb.'],
       ['postcode', 'Please enter a 4-digit postcode.'],
       ['state', 'Please choose a state.']
