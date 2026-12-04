@@ -1307,8 +1307,6 @@ html{scroll-padding-top:104px}
 <p><label for="demo-street-name">Street name</label><input id="demo-street-name" name="street_name" maxlength="80"></p>
 <p><label for="demo-suburb">Suburb (required)</label><input id="demo-suburb" name="suburb" autocomplete="section-quote address-level2" required maxlength="80"></p>
 </div>
-<p><label for="demo-postcode">Postcode (required)</label><input id="demo-postcode" name="postcode" autocomplete="section-quote postal-code" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" title="Enter a 4-digit Australian postcode"></p>
-<p><label for="demo-state">State (required)</label><select id="demo-state" name="state" autocomplete="section-quote address-level1" required><option value="QLD" selected>QLD</option><option value="NSW">NSW</option><option value="VIC">VIC</option><option value="SA">SA</option><option value="WA">WA</option><option value="TAS">TAS</option><option value="NT">NT</option><option value="ACT">ACT</option></select></p>
 <div class="sv-wide sv-optional">
 <p class="sv-optional-label">Optional, helps us quote faster</p>
 <p class="sv-bill-line"><label for="demo-monthly-bill">Power bill (approx $ per month)</label><input id="demo-monthly-bill" name="monthly_bill" type="number" inputmode="decimal" min="0" step="1"></p>
@@ -1340,16 +1338,13 @@ if (quoteForm) {
     const requiredFields = [
       ['name', 'Please enter your name.'],
       ['phone', 'Please enter your phone number.'],
-      ['suburb', 'Please enter your suburb.'],
-      ['postcode', 'Please enter a 4-digit postcode.'],
-      ['state', 'Please choose a state.']
+      ['suburb', 'Please enter your suburb.']
     ];
     for (const [name, message] of requiredFields) {
       const field = quoteForm.elements.namedItem(name);
       if (!field || !('value' in field)) continue;
       field.value = field.value.trim();
-      const postcodeInvalid = name === 'postcode' && !/^[0-9]{4}$/.test(field.value);
-      if (!field.value || postcodeInvalid) {
+      if (!field.value) {
         field.setCustomValidity(message);
         field.reportValidity();
         return;
