@@ -1289,8 +1289,12 @@ html{scroll-padding-top:104px}
 <section id="sv-quote-form" aria-label="Quote enquiry form"><div class="wpcf7"><form id="sunnyville-quote-form" name="sunnyville-quote" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field"><input type="hidden" name="form-name" value="sunnyville-quote"><p hidden><label>Do not fill this out if you are human: <input name="bot-field"></label></p><div class="sv-fields">
 <p><label for="demo-name">Your name (required)</label><input id="demo-name" name="name" autocomplete="name" required></p>
 <p><label for="demo-phone">Phone (required)</label><input id="demo-phone" name="phone" type="tel" autocomplete="tel" required></p>
-<p><label for="demo-email">Email (required)</label><input id="demo-email" name="email" type="email" autocomplete="email" required></p>
-<p><label for="demo-suburb">Suburb (required)</label><input id="demo-suburb" name="suburb" required></p>
+<p class="sv-wide"><label for="demo-email">Email (required)</label><input id="demo-email" name="email" type="email" autocomplete="email" required></p>
+<p><label for="demo-street-number">Street number (required)</label><input id="demo-street-number" name="street_number" required maxlength="20" autocapitalize="off"></p>
+<p><label for="demo-street-name">Street name (required)</label><input id="demo-street-name" name="street_name" required maxlength="80"></p>
+<p><label for="demo-suburb">Suburb (required)</label><input id="demo-suburb" name="suburb" autocomplete="section-quote address-level2" required maxlength="80"></p>
+<p><label for="demo-postcode">Postcode (required)</label><input id="demo-postcode" name="postcode" autocomplete="section-quote postal-code" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" title="Enter a 4-digit Australian postcode"></p>
+<p><label for="demo-state">State (required)</label><select id="demo-state" name="state" autocomplete="section-quote address-level1" required><option value="QLD" selected>QLD</option><option value="NSW">NSW</option><option value="VIC">VIC</option><option value="SA">SA</option><option value="WA">WA</option><option value="TAS">TAS</option><option value="NT">NT</option><option value="ACT">ACT</option></select></p>
 <p class="sv-wide"><label for="demo-interest">What are you interested in?</label><select id="demo-interest" name="interest"><option>Not sure yet</option><option>Solar panels</option><option>Battery storage</option><option>Solar + battery</option><option>Upgrade an existing system</option></select></p>
 <p class="sv-wide"><label for="demo-message">Anything else? (optional)</label><textarea id="demo-message" name="message" rows="3"></textarea></p>
 </div><p>We'll use these details to respond to your enquiry.</p><p><input type="submit" value="Request my free quote"></p></form></div></section></main><script>
@@ -1310,6 +1314,28 @@ if (quoteForm) {
 
     const submitButton = quoteForm.querySelector('input[type="submit"]');
     const originalLabel = submitButton ? submitButton.value : '';
+    const requiredFields = [
+      ['name', 'Please enter your name.'],
+      ['phone', 'Please enter your phone number.'],
+      ['email', 'Please enter your email.'],
+      ['street_number', 'Please enter your street number.'],
+      ['street_name', 'Please enter your street name.'],
+      ['suburb', 'Please enter your suburb.'],
+      ['postcode', 'Please enter a 4-digit postcode.'],
+      ['state', 'Please choose a state.']
+    ];
+    for (const [name, message] of requiredFields) {
+      const field = quoteForm.elements.namedItem(name);
+      if (!field || !('value' in field)) continue;
+      field.value = field.value.trim();
+      const postcodeInvalid = name === 'postcode' && !/^[0-9]{4}$/.test(field.value);
+      if (!field.value || postcodeInvalid) {
+        field.setCustomValidity(message);
+        field.reportValidity();
+        return;
+      }
+      field.setCustomValidity('');
+    }
 
     if (submitButton) {
       submitButton.disabled = true;
@@ -1320,7 +1346,7 @@ if (quoteForm) {
       const formData = new FormData(quoteForm);
       const body = new URLSearchParams();
       for (const [key, value] of formData.entries()) {
-        body.append(key, value);
+        body.append(key, typeof value === 'string' ? value.trim() : value);
       }
 
       const response = await fetch('/', {
